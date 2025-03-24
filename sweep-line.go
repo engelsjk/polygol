@@ -55,18 +55,16 @@ func (sl *sweepLine) process(event *sweepEvent) ([]*sweepEvent, error) {
 
 	var node *splaytree.Node
 	if event.isLeft {
-		node = sl.tree.Insert(seg)
+		node = sl.tree.Add(seg)
 	} else {
 		node = sl.tree.Find(seg)
 	}
 
 	if node == nil {
 		return nil, fmt.Errorf(
-			`Unable to find segment #%d [%f, %f] -> [%f, %f] in SweepLine tree. 
-			Please submit a bug report.`,
-			seg.id,
-			seg.leftSE.point.x, seg.leftSE.point.y,
-			seg.rightSE.point.x, seg.rightSE.point.y,
+			`unable to find segment #%d %v -> %v in SweepLine tree. 
+			please submit a bug report.`,
+			seg.id, seg.leftSE.point, seg.rightSE.point,
 		)
 	}
 
@@ -186,7 +184,7 @@ func (sl *sweepLine) splitSafely(segment *segment, point *point) []*sweepEvent {
 
 	// splitting can trigger consumption
 	if segment.consumedBy == nil {
-		sl.tree.Insert(segment)
+		sl.tree.Add(segment)
 	}
 	return newEvents
 }
