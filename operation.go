@@ -86,7 +86,7 @@ func (o *operation) run(geom Geom, moreGeoms ...Geom) (Geom, error) {
 		for i := 0; i < len(multiPolys); i++ {
 			mpA := multiPolys[i]
 			for j := i + 1; j < len(multiPolys); j++ {
-				if mpA.bbox.getBboxOverlap(multiPolys[i].bbox) == nil {
+				if mpA.bbox.getBboxOverlap(multiPolys[j].bbox) == nil {
 					return Geom{}, nil
 				}
 			}
@@ -191,7 +191,7 @@ func (o *operation) geomsToMultiPolys(geom Geom, moreGeoms []Geom) ([]*multiPoly
 	for i := 0; i < len(moreGeoms); i++ {
 		multiPoly, err := o.newMultiPolyIn(moreGeoms[i], false)
 		if err != nil {
-			continue
+			return nil, err
 		}
 		multiPolys = append(multiPolys, multiPoly)
 	}
